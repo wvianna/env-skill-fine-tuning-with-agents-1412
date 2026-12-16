@@ -1,0 +1,16 @@
+spack:
+  specs:
+  - python@3.11.9
+  - cuda@12.4.1
+
+  view: true
+
+  concretizer:
+    unify: true
+
+  packages:
+    cuda:
+      externals:
+      - spec: cuda@12.4.1
+        prefix: /opt/software/spack/opt/spack/linux-rocky8-zen/gcc-8.5.0/cuda-12.4.1-keiif6ssnp6ie2fldnbjbhuh2j55isb7
+      buildable: false

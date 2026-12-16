@@ -1,0 +1,120 @@
+{"text": "No setor, a placa de vídeo apresenta erro de setor no disco.", "label": 0}
+{"text": "O antivírus apresenta o seguinte problema: erro 500 no sistema.", "label": 1}
+{"text": "O driver de impressão apresenta o seguinte problema: fechamento inesperado.", "label": 1}
+{"text": "Registrado problema em o banco de dados: corrupção de arquivos de configuração.", "label": 1}
+{"text": "O ar-condicionado apresenta o seguinte problema: superaquecimento do ambiente.", "label": 3}
+{"text": "Usuário relata que a ventilação da sala está com vazamento de água.", "label": 3}
+{"text": "Usuário relata que a placa-mãe está com lentidão excessiva.", "label": 0}
+{"text": "No setor, o editor de texto apresenta corrupção de arquivos de configuração.", "label": 1}
+{"text": "Registrado problema em a memória RAM: ruído anormal.", "label": 0}
+{"text": "Solicitação técnica: a tomada do rack — infiltração na parede.", "label": 3}
+{"text": "Registrado problema em o editor de texto: erro de dependência.", "label": 1}
+{"text": "Usuário relata que o DNS está com latência alta em videoconferência.", "label": 2}
+{"text": "A climatização do datacenter apresenta o seguinte problema: temperatura elevada no rack.", "label": 3}
+{"text": "Usuário relata que o cabo de rede está com intermitência no sinal.", "label": 2}
+{"text": "Chamado aberto: o monitor com problema na inicialização.", "label": 0}
+{"text": "Usuário relata que a iluminação do laboratório está com cheiro de queimado.", "label": 3}
+{"text": "Usuário relata que o editor de texto está com erro de licença.", "label": 1}
+{"text": "Chamado aberto: o disco rígido com travamentos frequentes.", "label": 0}
+{"text": "No setor, a VPN institucional apresenta perda de conexão com servidor interno.", "label": 2}
+{"text": "A conexão Wi-Fi apresenta o seguinte problema: quedas constantes.", "label": 2}
+{"text": "Solicitação técnica: o proxy — erro de gateway.", "label": 2}
+{"text": "Solicitação técnica: o ar-condicionado — lâmpadas apagadas.", "label": 3}
+{"text": "Usuário relata que a conexão com o datacenter está com acesso VPN interrompido.", "label": 2}
+{"text": "Registrado problema em o piso elevado: temperatura elevada no rack.", "label": 3}
+{"text": "Registrado problema em a conexão cabeada: acesso VPN interrompido.", "label": 2}
+{"text": "Registrado problema em o gerenciador de arquivos: tela azul do sistema.", "label": 1}
+{"text": "Chamado aberto: o leitor de PDF com erro de validação de licença.", "label": 1}
+{"text": "Chamado aberto: o estabilizador com interrupção na impressão.", "label": 0}
+{"text": "Solicitação técnica: a bomba de água — curto-circuito na tomada.", "label": 3}
+{"text": "Solicitação técnica: o estabilizador — conectores oxidados.", "label": 0}
+{"text": "No setor, o nobreak apresenta conectores oxidados.", "label": 0}
+{"text": "Solicitação técnica: o disco rígido — lentidão excessiva.", "label": 0}
+{"text": "Registrado problema em a memória RAM: lentidão excessiva.", "label": 0}
+{"text": "O acesso à Internet apresenta o seguinte problema: certificado inválido.", "label": 2}
+{"text": "O projetor apresenta o seguinte problema: teclas sem resposta.", "label": 0}
+{"text": "Usuário relata que o circuit breaker está com temperatura acima do limite.", "label": 3}
+{"text": "Chamado aberto: o gabinete com lentidão excessiva.", "label": 0}
+{"text": "Chamado aberto: o DHCP com erro de gateway.", "label": 2}
+{"text": "Chamado aberto: o acesso à Internet com perda de pacotes.", "label": 2}
+{"text": "Usuário relata que o circuit breaker está com infiltração na parede.", "label": 3}
+{"text": "O servidor de aplicações apresenta o seguinte problema: exceção não tratada.", "label": 1}
+{"text": "O programa de folha de pagamento apresenta o seguinte problema: erro de serialização.", "label": 1}
+{"text": "O driver de impressão apresenta o seguinte problema: erro de permissão.", "label": 1}
+{"text": "Chamado aberto: a fonte de alimentação com não liga após queda de energia.", "label": 0}
+{"text": "Solicitação técnica: o antivírus — serviço indisponível.", "label": 1}
+{"text": "Solicitação técnica: o leitor de PDF — erro de banco de dados.", "label": 1}
+{"text": "A distribuição de energia apresenta o seguinte problema: desarme recorrente.", "label": 3}
+{"text": "Usuário relata que o servidor de arquivos remoto está com instabilidade na conexão.", "label": 2}
+{"text": "Registrado problema em a iluminação do laboratório: falta de refrigeração.", "label": 3}
+{"text": "Usuário relata que a iluminação do laboratório está com ruído no quadro elétrico.", "label": 3}
+{"text": "Chamado aberto: o acesso remoto ao servidor com rede indisponível no setor.", "label": 2}
+{"text": "Usuário relata que o piso elevado está com ar-condicionado com ruído alto.", "label": 3}
+{"text": "Chamado aberto: o gabinete com tela piscando.", "label": 0}
+{"text": "Registrado problema em o servidor de arquivos remoto: variação alta de latência.", "label": 2}
+{"text": "Solicitação técnica: o monitor — falta de resposta aos comandos.", "label": 0}
+{"text": "No setor, o gerenciador de arquivos apresenta conflito entre versões.", "label": 1}
+{"text": "No setor, o switch do andar apresenta ausência de sinal.", "label": 2}
+{"text": "Registrado problema em o dock station: bateria não carrega.", "label": 0}
+{"text": "Solicitação técnica: o ambiente de desenvolvimento — falha na atualização.", "label": 1}
+{"text": "Solicitação técnica: o link de internet dedicado — loop na rede local.", "label": 2}
+{"text": "No setor, o scanner apresenta imagem distorcida.", "label": 0}
+{"text": "A conexão Wi-Fi apresenta o seguinte problema: instabilidade na conexão.", "label": 2}
+{"text": "Registrado problema em a rede institucional: variação alta de latência.", "label": 2}
+{"text": "Solicitação técnica: o gabinete — perda de dados no disco.", "label": 0}
+{"text": "No setor, a conexão cabeada apresenta erro de resolução DNS.", "label": 2}
+{"text": "Registrado problema em a rede elétrica: temperatura acima do limite.", "label": 3}
+{"text": "A contenção de ar apresenta o seguinte problema: porta corta-fogo obstruída.", "label": 3}
+{"text": "Usuário relata que a conexão com o datacenter está com ausência de sinal.", "label": 2}
+{"text": "Usuário relata que o nobreak está com erro de POST na inicialização.", "label": 0}
+{"text": "No setor, o servidor de arquivos remoto apresenta certificado inválido.", "label": 2}
+{"text": "No setor, o software de gestão apresenta tela azul do sistema.", "label": 1}
+{"text": "Solicitação técnica: o ambiente de desenvolvimento — serviço indisponível.", "label": 1}
+{"text": "No setor, o teclado apresenta imagem distorcida.", "label": 0}
+{"text": "Chamado aberto: a sala de máquinas com alarme disparado.", "label": 3}
+{"text": "Usuário relata que o gerenciador de arquivos está com erro de validação de licença.", "label": 1}
+{"text": "Chamado aberto: o ar-condicionado com falta de refrigeração.", "label": 3}
+{"text": "O gabinete apresenta o seguinte problema: teclado com teclas travadas.", "label": 0}
+{"text": "Registrado problema em o cliente de e-mail: loop de login.", "label": 1}
+{"text": "Usuário relata que a VPN institucional está com consumo excessivo de banda.", "label": 2}
+{"text": "Solicitação técnica: o sinal de rede do laboratório — ausência de sinal.", "label": 2}
+{"text": "No setor, a rede institucional apresenta timeout ao acessar servidores.", "label": 2}
+{"text": "No setor, o dock station apresenta falha ao ligar.", "label": 0}
+{"text": "Usuário relata que a conexão cabeada está com falha de autenticação.", "label": 2}
+{"text": "Usuário relata que a placa de vídeo está com tela preta sem sinal.", "label": 0}
+{"text": "No setor, o forro do laboratório apresenta queda de energia.", "label": 3}
+{"text": "Usuário relata que a rede elétrica está com desarme recorrente.", "label": 3}
+{"text": "No setor, a rede elétrica apresenta obstrução na tubulação.", "label": 3}
+{"text": "Registrado problema em a conexão cabeada: ausência de sinal.", "label": 2}
+{"text": "No setor, a placa-mãe apresenta teclado com teclas travadas.", "label": 0}
+{"text": "Usuário relata que o scanner está com teclas sem resposta.", "label": 0}
+{"text": "Solicitação técnica: o projetor — interrupção na impressão.", "label": 0}
+{"text": "Registrado problema em o cabo de rede: falha de enlace.", "label": 2}
+{"text": "Solicitação técnica: o ponto de rede — roteamento incorreto.", "label": 2}
+{"text": "No setor, a webcam apresenta teclas sem resposta.", "label": 0}
+{"text": "Solicitação técnica: o servidor de aplicações — corrupção de arquivos de configuração.", "label": 1}
+{"text": "O ambiente de desenvolvimento apresenta o seguinte problema: erro de atualização automática.", "label": 1}
+{"text": "No setor, o cabo de rede apresenta variação alta de latência.", "label": 2}
+{"text": "Solicitação técnica: o gerador — superaquecimento do ambiente.", "label": 3}
+{"text": "Registrado problema em o banco de dados: lentidão após instalação.", "label": 1}
+{"text": "Chamado aberto: o antivírus com falha ao exportar relatórios.", "label": 1}
+{"text": "No setor, o teclado apresenta tela preta sem sinal.", "label": 0}
+{"text": "Solicitação técnica: a sala de máquinas — gotejamento no teto.", "label": 3}
+{"text": "Chamado aberto: o navegador com tela azul do sistema.", "label": 1}
+{"text": "O navegador apresenta o seguinte problema: corrupção de arquivos de configuração.", "label": 1}
+{"text": "O ambiente de desenvolvimento apresenta o seguinte problema: erro ao iniciar.", "label": 1}
+{"text": "Solicitação técnica: o ar-condicionado — vazamento de água.", "label": 3}
+{"text": "Registrado problema em o aplicativo de planilhas: exceção não tratada.", "label": 1}
+{"text": "Usuário relata que a licença do programa está com erro ao iniciar.", "label": 1}
+{"text": "Usuário relata que o teclado está com teclas sem resposta.", "label": 0}
+{"text": "Usuário relata que o sistema de matrícula está com erro de banco de dados.", "label": 1}
+{"text": "Chamado aberto: o leitor de PDF com serviço indisponível.", "label": 1}
+{"text": "O estabilizador apresenta o seguinte problema: consumo anormal de memória.", "label": 0}
+{"text": "Solicitação técnica: a tomada do rack — temperatura elevada no rack.", "label": 3}
+{"text": "Usuário relata que o forro do laboratório está com umidade alta na sala.", "label": 3}
+{"text": "No setor, o cabo de rede apresenta loop na rede local.", "label": 2}
+{"text": "Usuário relata que o circuit breaker está com corrosão aparente.", "label": 3}
+{"text": "No setor, o circuit breaker apresenta dano na estrutura física.", "label": 3}
+{"text": "Chamado aberto: o gerador com lâmpadas apagadas.", "label": 3}
+{"text": "O proxy apresenta o seguinte problema: banda saturada.", "label": 2}
+{"text": "Registrado problema em a ventilação da sala: superaquecimento do ambiente.", "label": 3}

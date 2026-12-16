@@ -1,0 +1,4 @@
+models/
+results/checkpoints*/
+results/slurm-*.out
+results/slurm-*.err

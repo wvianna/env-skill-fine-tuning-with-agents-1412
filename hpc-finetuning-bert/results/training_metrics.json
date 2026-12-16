@@ -1,0 +1,24 @@
+{
+  "model_name": "neuralmind/bert-base-portuguese-cased",
+  "seed": 42,
+  "output_dir": "/home/william.vianna/spack/env-skill-fine-tuning-with-agents-1412/hpc-finetuning-bert/models/bertimbau-lora",
+  "trainable_parameters": 297988,
+  "total_parameters": 109224200,
+  "train": {
+    "train_runtime": 5.356,
+    "train_samples_per_second": 156.833,
+    "train_steps_per_second": 19.604,
+    "total_flos": 8279853388416.0,
+    "train_loss": 1.3154091108412969,
+    "epoch": 5.0
+  },
+  "validation": {
+    "eval_loss": 1.224151849746704,
+    "eval_accuracy": 0.8333333333333334,
+    "eval_f1": 0.8155002891844997,
+    "eval_runtime": 0.0858,
+    "eval_samples_per_second": 419.581,
+    "eval_steps_per_second": 58.275,
+    "epoch": 5.0
+  }
+}
