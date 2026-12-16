@@ -1,0 +1,23 @@
+\section{Conclusão}
+\label{sec:conclusion}
+
+Este trabalho apresentou um estudo de caso reprodutível de ajuste fino do
+BERTimbau Base com LoRA para classificação de solicitações técnicas em português
+em um cluster HPC com GPUs NVIDIA A2, utilizando Spack para o ambiente e Slurm
+para a execução. O objetivo foi atendido: o fluxo completo — geração e
+validação dos dados, preparação do ambiente, treinamento em uma e duas GPUs,
+monitoramento, avaliação e inferência — foi executado e documentado.
+
+Os resultados mostraram que o LoRA adaptou o modelo com 297.988 parâmetros
+treináveis (0,2728\% do total), elevando o F1 macro no conjunto de teste de
+0,1155 para 0,9917 com uma GPU e 0,9833 com duas GPUs. O treinamento com duas
+GPUs foi $1{,}885\times$ mais rápido (25,16\,s contra 47,42\,s), com aumento de
+58,8\% na memória de pico por GPU, ainda abaixo de 1\,GiB. Entre as
+contribuições técnicas está o registro explícito do modo offline adotado para
+contornar a ausência de internet nos nós de cálculo.
+
+As principais limitações são o caráter sintético do conjunto de dados, a
+execução única por configuração e a ausência de ajuste de hiperparâmetros para
+o modo distribuído. Trabalhos futuros incluem a avaliação em dados reais,
+repetições com múltiplas sementes, ajuste da taxa de aprendizado ao lote
+efetivo e comparação com ajuste fino completo.

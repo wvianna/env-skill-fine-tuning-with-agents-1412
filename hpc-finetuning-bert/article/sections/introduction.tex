@@ -1,0 +1,34 @@
+\section{Introdução}
+
+Modelos de linguagem pré-treinados em português já incorporam conhecimento
+linguístico suficiente para resolver tarefas supervisionadas com conjuntos de
+dados relativamente pequenos \cite{souza2020bertimbau}. Em uma central de
+atendimento técnico, por exemplo, é possível adaptar um modelo como o BERTimbau
+\cite{souza2020bertimbau} para classificar automaticamente solicitações nas
+categorias Hardware, Software, Rede e Infraestrutura. A adaptação desse tipo,
+denominada ajuste fino (\emph{fine-tuning}), substitui o treinamento do zero por
+atualizações sobre parâmetros já aprendidos \cite{devlin2019bert}.
+
+Contudo, executar esse fluxo em uma infraestrutura de HPC (High Performance
+Computing) envolve desafios práticos que vão além do código de aprendizado de
+máquina: é necessário organizar um ambiente de software reprodutível, solicitar
+recursos de GPU ao gerenciador de filas, lidar com nós de cálculo sem acesso à
+internet e registrar as métricas de desempenho e de qualidade. Compreender esse
+ciclo completo é particularmente relevante em contextos acadêmicos e
+institucionais que compartilham clusters entre equipes.
+
+Este trabalho tem como objetivo apresentar, de forma reprodutível e didática, o
+fluxo de ajuste fino do BERTimbau Base com LoRA (Low-Rank Adaptation)
+\cite{hu2022lora} em um nó equipado com duas GPUs NVIDIA A2 \cite{nvidia_a2},
+utilizando o gerenciador de pacotes Spack \cite{gamblin2015spack} para o
+ambiente e o Slurm \cite{yoo2003slurm} para a execução. A contribuição é
+tripla: (i) descrever a arquitetura e a metodologia completa, do ambiente à
+avaliação; (ii) comparar o treinamento com uma e duas GPUs em termos de tempo,
+vazão e memória; e (iii) quantificar o ganho de classificação em relação ao
+modelo sem ajuste fino, explicitando as limitações experimentais.
+
+O artigo está organizado em seis seções. A Seção~\ref{sec:literature} discute
+os fundamentos e trabalhos relacionados. A Seção~\ref{sec:methodology} descreve
+materiais e métodos. A Seção~\ref{sec:results} apresenta os resultados. A
+Seção~\ref{sec:discussion} interpreta os resultados e discute limitações. A
+Seção~\ref{sec:conclusion} conclui.

@@ -1,0 +1,144 @@
+\section{Materiais e métodos}
+\label{sec:methodology}
+
+\subsection{Visão geral}
+
+A Figura~\ref{fig:fluxo} resume o fluxo experimental. Os dados sintéticos são
+gerados e divididos de forma estratificada; o BERTimbau é carregado do cache
+local; o LoRA é aplicado; o treinamento é submetido ao Slurm em um nó GPU; e o
+adaptador resultante é avaliado no conjunto de teste e comparado ao modelo
+original.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=6mm and 8mm,
+  box/.style={rectangle,draw,rounded corners,align=center,minimum width=2.6cm,
+              minimum height=9mm,font=\small},
+  arr/.style={-{Stealth},thick}
+]
+\node[box] (dados) {Dados JSONL\\800 registros};
+\node[box,right=of dados] (tok) {Tokenização\\max.\ 128 tokens};
+\node[box,right=of tok] (modelo) {BERTimbau Base\\pré-treinado};
+\node[box,right=of modelo] (lora) {LoRA\\$r=8$, $\alpha=16$};
+\node[box,below=of lora] (slurm) {Slurm\\1 ou 2 GPUs A2};
+\node[box,left=of slurm] (adapt) {Adaptador\\LoRA};
+\node[box,left=of adapt] (aval) {Avaliação\\120 exemplos};
+\node[box,left=of aval] (pred) {Inferência\\4 classes};
+\draw[arr] (dados) -- (tok);
+\draw[arr] (tok) -- (modelo);
+\draw[arr] (modelo) -- (lora);
+\draw[arr] (lora) -- (slurm);
+\draw[arr] (slurm) -- (adapt);
+\draw[arr] (adapt) -- (aval);
+\draw[arr] (aval) -- (pred);
+\end{tikzpicture}
+\caption{Fluxo do experimento, da geração dos dados à inferência. Fonte:
+elaborada pelo autor.}
+\label{fig:fluxo}
+\end{figure}
+
+\subsection{Infraestrutura e ambiente reprodutível}
+
+O experimento foi executado no cluster Escola de Sagres, em um nó com duas GPUs
+NVIDIA A2 (15.356\,MiB por GPU, driver 550.54.14) gerenciado pelo Slurm
+\cite{yoo2003slurm}. A inspeção do ambiente registrou Spack 0.23.1, compilador
+\texttt{gcc@8.5.0} e CUDA 12.4.1 instalado institucionalmente. O manifesto
+\texttt{spack.yaml} declara \texttt{python@3.11.9} e reutiliza o CUDA como
+pacote externo não compilável (\texttt{buildable: false}), com o prefixo real
+verificado no cluster. A concretização gera \texttt{spack.lock}, que fixa as
+decisões de versão e é versionado junto ao código.
+
+As bibliotecas Python foram instaladas em um ambiente virtual associado ao
+Python do Spack, a partir de \texttt{requirements.txt} com versões fixadas:
+PyTorch 2.3.1 (runtime CUDA 12.1), Transformers 4.42.4, PEFT 0.11.1, Accelerate
+0.31.0, scikit-learn 1.5.1, NumPy 1.26.4 e tqdm 4.66.4. A Figura~\ref{fig:arq}
+mostra a organização das camadas.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=6mm,
+  layer/.style={rectangle,draw,minimum width=11.5cm,minimum height=8mm,
+                align=center,font=\small}
+]
+\node[layer] (l1) {Nó de login \texttt{mgt1}: geração dos dados, concretização Spack, \texttt{.venv}, cache Hugging Face};
+\node[layer,below=of l1] (l2) {Slurm: partição \texttt{gpu}, \texttt{--nodelist}, \texttt{--gres=gpu:1|2}, \texttt{--mem=32G}, \texttt{--time=00:30:00}};
+\node[layer,below=of l2] (l3) {Nó \texttt{pedro-alvares-cabral}: 2 $\times$ NVIDIA A2, sem internet};
+\node[layer,below=of l3] (l4) {Python 3.11.9 (Spack) $\rightarrow$ \texttt{.venv}: PyTorch, Transformers, PEFT};
+\node[layer,below=of l4] (l5) {\texttt{HF\_HUB\_OFFLINE=1} e \texttt{TRANSFORMERS\_OFFLINE=1}: cache local do modelo};
+\draw[-{Stealth}] (l1) -- (l2);
+\draw[-{Stealth}] (l2) -- (l3);
+\draw[-{Stealth}] (l3) -- (l4);
+\draw[-{Stealth}] (l4) -- (l5);
+\end{tikzpicture}
+\caption{Camadas da execução no HPC. O treinamento ocorre no nó GPU, sem acesso
+à internet; o modelo é pré-cacheado no nó de login. Fonte: elaborada pelo
+autor.}
+\label{fig:arq}
+\end{figure}
+
+Os jobs executam com \texttt{set -euo pipefail}, um nó, uma tarefa, 8 CPUs e
+32\,GB de memória. Para o experimento com duas GPUs, o código é iniciado com
+\texttt{torchrun --standalone --nproc\_per\_node=2} e o \emph{Trainer} do
+Transformers utiliza DDP automaticamente.
+
+\subsection{Conjunto de dados}
+
+A tarefa consiste em classificar solicitações técnicas em português em quatro
+classes: \texttt{HARDWARE}, \texttt{SOFTWARE}, \texttt{REDE} e
+\texttt{INFRAESTRUTURA}. O conjunto sintético foi gerado por
+\texttt{scripts/generate\_data.py} com semente 42, combinando sujeitos,
+sintomas e modelos de frase. O total é de 800 registros, 200 por classe,
+divididos de forma estratificada em 560 de treino (70\%), 120 de validação
+(15\%) e 120 de teste (15\%), com 140, 30 e 30 exemplos por classe em cada
+parte. Foram verificados ausência de duplicatas, balanceamento das classes e
+inexistência de vazamento entre as partes.
+
+\subsection{Modelo, LoRA e treinamento}
+\sloppy
+
+O modelo base foi \texttt{neuralmind/bert-base-portuguese-cased}. A configuração
+de LoRA utilizou rank $r=8$, $\alpha=16$, \emph{dropout} 0,1, módulos-alvo
+\emph{query} e \emph{value} e \texttt{modules\_to\_save=["classifier"]},
+totalizando 297.988 parâmetros treináveis de 109.224.200 (0,2728\%). O
+treinamento utilizou 15 épocas, lote de 8 por GPU, taxa de aprendizado inicial
+$2\times10^{-4}$, \emph{weight decay} 0,01, comprimento máximo de 128 tokens,
+precisão simples (\texttt{fp16=False}) e semente 42. A otimização utiliza o
+otimizador padrão do \emph{Trainer} com uma cabeça de classificação de 4
+saídas; o melhor \emph{checkpoint} foi selecionado pelo F1 macro na validação.
+A Tabela~\ref{tab:config} consolida os parâmetros.
+
+\begin{table}[htbp]
+\centering
+\caption{Configuração do experimento.}
+\label{tab:config}
+\begin{tabular}{ll}
+\toprule
+Item & Valor \\
+\midrule
+Modelo base & \texttt{neuralmind/bert-base-portuguese-cased} (108,9 M parâmetros) \\
+Tarefa & classificação em 4 classes \\
+Registros & 800 (560 treino / 120 validação / 120 teste) \\
+LoRA & $r=8$, $\alpha=16$, dropout 0,1, alvos \emph{query}/\emph{value} \\
+Parâmetros treináveis & 297.988 (0,2728\%) \\
+Épocas & 15 \\
+Lote por GPU & 8 \\
+Taxa de aprendizado & $2\times10^{-4}$ \\
+\textit{Weight decay} & 0,01 \\
+Comprimento máximo & 128 tokens \\
+Precisão & simples (\texttt{fp16=False}) \\
+Semente & 42 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Avaliação}
+
+O modelo adaptado foi comparado ao BERTimbau original sem ajuste fino (cabeça
+de classificação inicializada aleatoriamente) no conjunto de teste. Foram
+calculadas acurácia, precisão, \emph{recall} e F1 por classe, médias macro e
+matriz de confusão. O tempo de treinamento (\texttt{train\_runtime}), a vazão
+de amostras por segundo e a memória máxima alocada por GPU
+(\texttt{torch.cuda.max\_memory\_allocated}) foram registrados em arquivos
+JSON.

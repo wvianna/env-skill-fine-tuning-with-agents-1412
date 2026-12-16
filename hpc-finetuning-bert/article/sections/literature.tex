@@ -1,0 +1,50 @@
+\section{Fundamentação teórica e trabalhos relacionados}
+\label{sec:literature}
+
+\subsection{Modelos Transformer e BERTimbau}
+
+Modelos baseados na arquitetura Transformer processam sequências de tokens por
+meio de mecanismos de atenção e produzem representações contextuais
+\cite{devlin2019bert}. O BERT é treinado com objetivos de mascaramento de tokens
+e predição de sentença, e pode ser adaptado a tarefas de classificação com a
+adição de uma cabeça linear sobre a representação do token
+\texttt{[CLS]} \cite{devlin2019bert}. Para o português brasileiro, o BERTimbau
+\cite{souza2020bertimbau} disponibiliza versões pré-treinadas, entre elas a
+Base, com cerca de 110 milhões de parâmetros, utilizada neste trabalho por meio
+do identificador \texttt{neuralmind/bert-base-portuguese-cased}.
+
+\subsection{Ajuste fino parametrizado e LoRA}
+
+Ajustar todos os parâmetros de um modelo grande exige memória e tempo
+computacional proporcionais ao tamanho do modelo, além de armazenar uma cópia
+completa para cada tarefa. Métodos de ajuste fino eficiente em parâmetros
+reduzem esse custo. O LoRA \cite{hu2022lora} congela os pesos do modelo
+original e introduz duas matrizes de baixo posto treináveis em camadas lineares
+selecionadas, de modo que a atualização dos pesos é
+$\Delta W = BA$, com $A \in \mathbb{R}^{r \times d}$ e
+$B \in \mathbb{R}^{d \times r}$, onde $r \ll d$ é o rank. A atualização efetiva
+é $W' = W + \frac{\alpha}{r}\Delta W$, com $\alpha$ controlando a escala. Isso
+reduz o número de parâmetros atualizados e o estado de otimização associado. A
+implementação utilizada foi a biblioteca PEFT \cite{mangrulkar2022peft}, sobre
+PyTorch \cite{paszke2019pytorch} e Hugging Face Transformers
+\cite{wolf2020transformers}.
+
+\subsection{Ambientes reprodutíveis e execução em HPC}
+
+Em clusters compartilhados, a reprodutibilidade depende de registrar as versões
+de compiladores, bibliotecas e arranjos de GPU. O Spack \cite{gamblin2015spack}
+permite declarar o ambiente em um manifesto (\texttt{spack.yaml}), concretizá-lo
+em um arquivo de decisão (\texttt{spack.lock}) e reutilizar instalações
+institucionais como pacotes externos, evitando compilações redundantes. O Slurm
+\cite{yoo2003slurm} gerencia os recursos de nó, CPU, memória e GPU (GRES) e
+fornece rastreabilidade por identificador de job. Este trabalho utiliza ambos
+para isolar o experimento de treinamento e de avaliação.
+
+\subsection{Lacuna e posicionamento}
+
+A literatura apresenta modelos e métodos consolidados \cite{devlin2019bert,
+souza2020bertimbau, hu2022lora}, mas o exercício prático de ponta a ponta em um
+cluster com GPUs de perfil de entrada, sem internet nos nós de cálculo e com
+dois modos de execução (uma e duas GPUs), ainda é pouco documentado de forma
+reprodutível. Este artigo preenche essa lacuna com um estudo de caso cujo
+código, dados, ambiente e logs são versionados.

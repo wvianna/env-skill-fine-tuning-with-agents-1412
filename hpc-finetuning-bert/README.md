@@ -12,12 +12,13 @@ Especificação completa do estudo: [`../docs/memorial.md`](../docs/memorial.md)
 ```text
 hpc-finetuning-bert/
 ├── README.md
+├── RELATORIO_COMPARATIVO.md # relatório consolidado comparativo
 ├── spack.yaml
 ├── requirements.txt
 ├── data/
-│   ├── train.jsonl          # 168 registros (42 por classe)
-│   ├── validation.jsonl     # 36 registros (9 por classe)
-│   └── test.jsonl           # 36 registros (9 por classe)
+│   ├── train.jsonl          # 560 registros (140 por classe)
+│   ├── validation.jsonl     # 120 registros (30 por classe)
+│   └── test.jsonl           # 120 registros (30 por classe)
 ├── src/
 │   ├── train.py             # fine-tuning LoRA (1 GPU)
 │   ├── train_ddp.py         # entrada DDP via torchrun (2 GPUs)
@@ -34,6 +35,7 @@ hpc-finetuning-bert/
 │   └── evaluate_a2.slurm        # avaliação no nó GPU
 ├── tests/
 │   └── test_data.py
+├── article/                 # artigo científico em LaTeX (build/article.pdf)
 ├── results/                 # métricas e logs
 └── models/                  # adaptador LoRA salvo
 ```
@@ -83,8 +85,8 @@ python3 scripts/generate_data.py            # seed padrão 42
 python3 -m unittest discover -s tests -v
 ```
 
-O conjunto é sintético e didático (240 registros, divisão estratificada 70/15/15).
-Não evidencia desempenho em produção.
+O conjunto é sintético e didático (800 registros, 200 por classe, divisão
+estratificada 70/15/15: 560/120/120). Não evidencia desempenho em produção.
 
 ## Execução
 
@@ -104,6 +106,8 @@ não tem internet e o modelo precisa estar pré-cacheado no login (passo 3 acima
 Cada submissão exige aprovação explícita (gate A6). Acompanhar em tempo real com
 `squeue`, `scontrol show job <JOBID>` e `tail -f results/slurm-<JOBID>.out`;
 monitorar GPU com `nvidia-smi` ou `watch -n 1 nvidia-smi`.
+
+O treino usa 15 épocas por padrão (`src/train.py`, `--epochs`).
 
 Saídas:
 
@@ -126,22 +130,36 @@ aleatória, sem fine-tuning) e para o modelo adaptado com LoRA.
 
 ## Resultados da execução (2026-12-16, nó `pedro-alvares-cabral`)
 
-| Experimento | Job | GPUs | `train_runtime` | Throughput | `eval_f1` (validação) |
-|---|---:|---:|---:|---:|---:|
-| A — 1 GPU | 27754 | 1 | 5,36 s | 156,8 amostras/s | 0,8155 |
-| B — 2 GPUs (DDP) | 27755 | 2 | 3,32 s | 253,0 amostras/s | 0,7389 |
+Experimento final (800 registros, 15 épocas, `seed=42`):
 
-Avaliação no conjunto de teste (`results/metrics.json`, job 27756):
+| Experimento | Job | GPUs | `train_runtime` | Throughput | Memória pico/GPU | `eval_f1` (val.) |
+|---|---:|---:|---:|---:|---:|---:|
+| A — 1 GPU | 27761 | 1 | 47,42 s | 177,13 amostras/s | 526,23 MiB | 0,9917 |
+| B — 2 GPUs (DDP) | 27762 | 2 | 25,16 s | 333,92 amostras/s | 835,88 MiB | 1,0000 |
+
+Ganho do DDP: 1,885× no tempo de treino; memória de pico +58,8% por GPU.
+
+Avaliação no conjunto de teste (120 exemplos, job 27763):
 
 | Modelo | Acurácia | F1 macro |
 |---|---:|---:|
-| BERTimbau original (cabeça aleatória) | 0,2778 | 0,2260 |
-| BERTimbau + LoRA | 0,6944 | 0,6832 |
+| BERTimbau original (cabeça aleatória) | 0,2000 | 0,1155 |
+| BERTimbau + LoRA (1 GPU) | 0,9917 | 0,9917 |
+| BERTimbau + LoRA (2 GPUs) | 0,9833 | 0,9833 |
 
-Observação: `eval_f1` de validação maior que o F1 de teste porque os templates e
-sintomas de treino/validação/teste foram separados por índice; o conjunto sintético
-pequeno não permite concluir generalização. No DDP o batch efetivo dobra (16) e o
-número de passos cai, o que explica o F1 menor com os mesmos hiperparâmetros.
+Piloto anterior (240 registros, 5 épocas): jobs 27754 (1 GPU, 5,36 s, val. F1
+0,8155) e 27755 (2 GPUs, 3,32 s, val. F1 0,7389); F1 de teste de 0,6832 (1 GPU)
+contra 0,2260 do original. O piloto foi mantido em `results/slurm-27754.out` e
+`results/slurm-27755.out`.
+
+Observações: `eval_f1` de validação maior que o F1 de teste no piloto porque os
+templates e sintomas foram separados por índice; o conjunto sintético pequeno não
+permite concluir generalização. No DDP o batch efetivo dobra (16) e o número de
+passos cai, o que explica as diferenças de F1 com os mesmos hiperparâmetros.
+
+Relatório consolidado: [`RELATORIO_COMPARATIVO.md`](RELATORIO_COMPARATIVO.md).
+Artigo científico: [`article/build/article.pdf`](article/build/article.pdf)
+(fonte em `article/main.tex`).
 
 ## Limitações
 

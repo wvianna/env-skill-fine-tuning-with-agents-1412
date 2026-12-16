@@ -1,0 +1,6 @@
+flowchart TD
+    A["Nó de login mgt1"] --> B["Geração dos dados, Spack concretize/install, .venv, cache Hugging Face"]
+    B --> C["Slurm: partição gpu, gres=gpu:1 ou 2, mem=32G, time=00:30:00"]
+    C --> D["Nó pedro-alvares-cabral: 2 x NVIDIA A2, sem internet"]
+    D --> E["Python 3.11.9 (Spack) + .venv: PyTorch, Transformers, PEFT"]
+    E --> F["HF_HUB_OFFLINE=1 e TRANSFORMERS_OFFLINE=1"]

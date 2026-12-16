@@ -1,0 +1,8 @@
+flowchart LR
+    A["Dados JSONL (800 registros)"] --> B["Tokenização (max. 128 tokens)"]
+    B --> C["BERTimbau Base pré-treinado"]
+    C --> D["LoRA (r=8, alpha=16)"]
+    D --> E["Slurm: 1 ou 2 GPUs A2"]
+    E --> F["Adaptador LoRA"]
+    F --> G["Avaliação (120 exemplos)"]
+    G --> H["Inferência (4 classes)"]

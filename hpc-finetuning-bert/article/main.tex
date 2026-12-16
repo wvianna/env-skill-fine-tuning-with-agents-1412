@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{caption}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\emergencystretch=3em
+\usepackage{hyperref}
+
+\title{Fine-tuning do BERTimbau com LoRA em GPUs NVIDIA A2: um estudo de caso
+reprodutível com Spack e Slurm}
+
+\author{William da Silva Vianna\thanks{[AFILIAÇÃO A CONFIRMAR]}}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Este artigo apresenta um estudo de caso reprodutível de ajuste fino
+(\emph{fine-tuning}) do modelo de linguagem BERTimbau Base para classificação de
+solicitações técnicas em português em quatro categorias (hardware, software,
+rede e infraestrutura). O modelo foi adaptado com LoRA (rank 8, alpha 16,
+módulos \emph{query} e \emph{value}), treinando apenas 297.988 dos 109.224.200
+parâmetros (0,2728\%) sobre um conjunto sintético de 800 registros com divisão
+estratificada 70/15/15. O ambiente computacional foi organizado com Spack
+(Python 3.11.9 e CUDA 12.4.1 reutilizado como pacote externo) e executado via
+Slurm em um nó com duas GPUs NVIDIA A2, comparando treinamento com uma e duas
+GPUs (Distributed Data Parallel). Com uma GPU, o treinamento de 15 épocas levou
+47,42\,s e atingiu F1 macro de 0,9917 no conjunto de teste (120 exemplos); com
+duas GPUs, o treinamento levou 25,16\,s (ganho de 1,885$\times$), consumiu
+835,88\,MiB de pico por GPU (contra 526,23\,MiB em uma GPU) e atingiu F1 macro
+de 0,9833. O modelo original, sem ajuste fino, obteve F1 macro de 0,1155. Os
+resultados demonstram o fluxo completo de preparação, treinamento, monitoramento
+e avaliação em HPC, ao mesmo tempo que evidenciam as limitações de um conjunto
+sintético e de medições em nó compartilhado.
+\end{abstract}
+
+\noindent\textbf{Palavras-chave:} BERTimbau; LoRA; fine-tuning; HPC; Spack;
+Slurm; NVIDIA A2.
+
+\input{sections/introduction}
+\input{sections/literature}
+\input{sections/methodology}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

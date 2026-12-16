@@ -1,0 +1,64 @@
+\section{Discussão}
+\label{sec:discussion}
+
+\subsection{Eficácia do ajuste fino com LoRA}
+
+O resultado principal é que o LoRA alterou o comportamento do BERTimbau de um
+classificador com desempenho compatível com o acaso (F1 macro 0,1155) para um
+classificador com F1 macro 0,9917 (1 GPU) e 0,9833 (2 GPUs) no conjunto de
+teste, atualizando apenas 0,2728\% dos parâmetros. Esse comportamento está
+alinhado ao argumento original do LoRA \cite{hu2022lora}: adaptações de baixo
+posto são suficientes para transferir um modelo pré-treinado a uma tarefa
+específica, com custo reduzido de memória e armazenamento. O adaptador
+resultante ocupa cerca de 1,2\,MB, contra 419\,MB do modelo base em cache
+(cerca de 438\,MB em \texttt{pytorch\_model.bin}).
+
+O resultado do modelo original deve ser interpretado com cautela: sem ajuste
+fino, sua cabeça de classificação é inicializada aleatoriamente e não há
+treinamento da tarefa. A comparação serve para demonstrar o efeito do
+treinamento, e não como linha de base competitiva.
+
+\subsection{Comparação entre uma e duas GPUs}
+
+O treinamento em 2 GPUs foi $1{,}885\times$ mais rápido, próximo do limite
+linear. Em contrapartida, a vazão por passo caiu cerca de 5,7\% e a memória de
+pico por GPU cresceu 58,8\%, efeitos esperados do \emph{overhead} de
+comunicação do DDP e do lote efetivo dobrado. O experimento com duas GPUs
+também obteve F1 de validação igual a 1,0 contra 0,9917 em uma GPU, mas F1 de
+teste 0,9833 contra 0,9917. Essas diferenças, inferiores a dois exemplos em
+120, não permitem afirmar superioridade estatística de qualquer um dos modos:
+elas refletem o tamanho reduzido do conjunto de teste e a variação decorrente
+do lote efetivo maior.
+
+Para conjuntos dessa escala, o ganho de tempo do DDP compensa o custo de
+memória, mas o retorno diminui à medida que o tempo de treinamento se aproxima
+do tempo de inicialização do processo e de carregamento do modelo. O tempo
+total observado no Slurm (53\,s para 1 GPU e 38\,s para 2 GPUs) inclui a
+preparação do ambiente, o carregamento do modelo e a escrita dos artefatos.
+As medições foram feitas em nó compartilhado, sem amostragem contínua de
+\texttt{nvidia-smi}; portanto, valem como indicativas.
+
+\subsection{Papel de Spack e Slurm}
+
+O Spack permitiu declarar e fixar o ambiente (\texttt{spack.yaml} e
+\texttt{spack.lock}) e reutilizar o CUDA institucional como externo, evitando
+compilação redundante. O Slurm forneceu isolamento, rastreabilidade por job e
+controle de GRES. Um obstáculo prático importante foi a ausência de internet no
+nó de cálculo: sem as variáveis \texttt{HF\_HUB\_OFFLINE} e
+\texttt{TRANSFORMERS\_OFFLINE}, a biblioteca Transformers permanecia em
+tentativas de conexão. Pré-cachear o modelo no nó de login e executar os jobs
+em modo \emph{offline} resolveu o problema, o que reforça a necessidade de
+registrar essa decisão na metodologia.
+
+\subsection{Limitações}
+
+O conjunto de dados é sintético e construído a partir de listas de sujeitos,
+sintomas e modelos de frase. Embora isso seja adequado para demonstrar o fluxo
+e a reprodutibilidade, ele superestima o desempenho esperado em solicitações
+reais e não permite concluir generalização. O experimento foi executado uma
+vez por configuração, com uma única semente; não foram realizadas repetições
+para estimar intervalos de confiança. Também não foram ajustados hiperparâmetros
+específicos para o modo de duas GPUs (por exemplo, taxa de aprendizado
+proporcional ao lote efetivo). Trabalhos futuros devem avaliar conjuntos reais
+ou anotados manualmente, repetições com múltiplas sementes e ajuste do lote e
+da taxa de aprendizado.
