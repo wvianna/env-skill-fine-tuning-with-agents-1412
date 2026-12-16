@@ -22,8 +22,9 @@
   1 GPU acurácia 0,9917 / F1 macro 0,9917. `results/metrics_ddp.json`: LoRA
   2 GPUs acurácia 0,9833 / F1 macro 0,9833.
 - `RELATORIO_COMPARATIVO.md` consolidado (inclui piloto 240 registros/5 épocas).
-- Artigo científico em LaTeX: `article/build/article.pdf` (8 páginas,
-  compilado sem erros nem warnings).
+- Artigo científico em LaTeX: `article/main.pdf` (11 páginas, compilado sem
+  erros nem warnings, versionado no git) com matrizes de confusão, curva de F1
+  por época e gráficos de tempo/vazão/memória.
 
 ## Pendente
 

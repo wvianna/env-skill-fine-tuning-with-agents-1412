@@ -98,10 +98,37 @@ inexistência de vazamento entre as partes.
 \subsection{Modelo, LoRA e treinamento}
 \sloppy
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+  \node[draw,fill=gray!15,minimum width=1.6cm,minimum height=2.2cm,
+        align=center] (W) at (0,0) {$W$\\[2pt]\scriptsize congelado};
+  \node[draw,fill=blue!20,minimum width=1.1cm,minimum height=0.7cm,
+        align=center] (A) at (2.4,1.0) {\scriptsize $A$ ($r\times d$)};
+  \node[draw,fill=orange!25,minimum width=1.1cm,minimum height=0.7cm,
+        align=center] (B) at (2.4,-0.2) {\scriptsize $B$ ($d\times r$)};
+  \node[draw,circle,inner sep=2pt] (plus) at (4.4,0.4) {$+$};
+  \node[draw,fill=gray!15,minimum width=1.4cm,minimum height=1.0cm]
+        (out) at (5.9,0.4) {$W'$};
+  \draw[-{Stealth}] (W) -- (plus);
+  \draw[-{Stealth}] (A) -- node[left,font=\scriptsize]{$\times$} (B);
+  \draw[-{Stealth}] (B) -- (plus);
+  \draw[-{Stealth}] (plus) -- (out);
+  \node[align=center,font=\scriptsize] at (4.4,-1.15)
+    {$W' = W + \frac{\alpha}{r}BA$,\quad $r = 8$,\quad $\alpha = 16$};
+\end{tikzpicture}
+\caption{Mecanismo do LoRA: $W$ permanece congelado; as matrizes de baixo posto
+$A$ e $B$ são treinadas e combinadas com escala $\alpha/r$. Fonte: elaborada
+pelo autor, com base em Hu et al.\ \cite{hu2022lora}.}
+\label{fig:lora}
+\end{figure}
+
 O modelo base foi \texttt{neuralmind/bert-base-portuguese-cased}. A configuração
 de LoRA utilizou rank $r=8$, $\alpha=16$, \emph{dropout} 0,1, módulos-alvo
 \emph{query} e \emph{value} e \texttt{modules\_to\_save=["classifier"]},
-totalizando 297.988 parâmetros treináveis de 109.224.200 (0,2728\%). O
+totalizando 297.988 parâmetros treináveis de 109.224.200 (0,2728\%). A
+Figura~\ref{fig:lora} ilustra o mecanismo: os pesos originais $W$ permanecem
+congelados e a adaptação ocorre pelas matrizes de baixo posto $A$ e $B$. O
 treinamento utilizou 15 épocas, lote de 8 por GPU, taxa de aprendizado inicial
 $2\times10^{-4}$, \emph{weight decay} 0,01, comprimento máximo de 128 tokens,
 precisão simples (\texttt{fp16=False}) e semente 42. A otimização utiliza o

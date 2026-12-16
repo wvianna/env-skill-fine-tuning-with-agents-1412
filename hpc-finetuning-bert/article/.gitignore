@@ -6,4 +6,6 @@
 *.toc
 *.fls
 *.fdb_latexmk
+*.synctex.gz
 build/
+# main.pdf é versionado de propósito: PDF compilado do artigo

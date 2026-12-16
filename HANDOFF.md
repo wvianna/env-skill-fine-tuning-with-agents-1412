@@ -49,7 +49,8 @@ Inferência (`src/predict.py`) com os 4 exemplos do memorial: classes corretas
 - Critério de seleção de melhor modelo por `f1` na validação; `fp16=False`.
 - Relatório consolidado em `hpc-finetuning-bert/RELATORIO_COMPARATIVO.md`.
 - Artigo em `hpc-finetuning-bert/article/` (LaTeX; figuras TikZ; BibTeX
-  clássico; `article/build/article.pdf`, 8 páginas).
+  clássico; `article/main.pdf` versionado no git, 11 páginas, com matrizes de
+  confusão, curva de F1 e custo/ganho de memória).
 
 ## Validações executadas
 

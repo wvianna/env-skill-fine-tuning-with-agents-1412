@@ -35,7 +35,7 @@ hpc-finetuning-bert/
 │   └── evaluate_a2.slurm        # avaliação no nó GPU
 ├── tests/
 │   └── test_data.py
-├── article/                 # artigo científico em LaTeX (build/article.pdf)
+├── article/                 # artigo científico em LaTeX (main.pdf versionado)
 ├── results/                 # métricas e logs
 └── models/                  # adaptador LoRA salvo
 ```
@@ -158,8 +158,8 @@ permite concluir generalização. No DDP o batch efetivo dobra (16) e o número 
 passos cai, o que explica as diferenças de F1 com os mesmos hiperparâmetros.
 
 Relatório consolidado: [`RELATORIO_COMPARATIVO.md`](RELATORIO_COMPARATIVO.md).
-Artigo científico: [`article/build/article.pdf`](article/build/article.pdf)
-(fonte em `article/main.tex`).
+Artigo científico: [`article/main.pdf`](article/main.pdf) (fonte em
+`article/main.tex`).
 
 ## Limitações
 

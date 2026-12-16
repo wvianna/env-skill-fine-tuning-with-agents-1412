@@ -18,8 +18,8 @@ article/
 │   └── conclusion.tex
 ├── figures/
 │   └── mermaid/           # fontes .mmd (não renderizadas; mmdc ausente)
-├── build/
-│   └── article.pdf
+├── main.pdf               # PDF compilado, versionado no git
+├── build/                 # artefatos de compilação (ignorado pelo git)
 └── README.md
 ```
 
@@ -43,8 +43,12 @@ pdflatex -interaction=nonstopmode -output-directory=build main.tex
 pdflatex -interaction=nonstopmode -output-directory=build main.tex
 ```
 
-O PDF resultante fica em `build/article.pdf` (ou `build/main.pdf`). Para gerar
-com o nome `article.pdf`: `mv build/main.pdf build/article.pdf`.
+O PDF compilado fica em `build/main.pdf`. Para manter o PDF versionado no git
+atualizado, copie-o para `article/main.pdf` (caminho rastreado) após compilar:
+
+```bash
+cp build/main.pdf main.pdf
+```
 
 ## Dados que sustentam os números
 
