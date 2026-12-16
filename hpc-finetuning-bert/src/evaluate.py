@@ -15,7 +15,7 @@ from sklearn.metrics import (
 )
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-from train import LABELS, MODEL_NAME, NUM_LABELS, load_jsonl
+from train import LABELS, MODEL_NAME, NUM_LABELS, load_jsonl, set_seed
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -109,6 +109,7 @@ def parse_args():
 
 def main():
     args = parse_args()
+    set_seed(42)
 
     test_records = load_jsonl(args.test_file)
     texts = [record["text"] for record in test_records]

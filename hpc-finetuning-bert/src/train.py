@@ -164,8 +164,10 @@ def main():
         compute_metrics=compute_metrics,
     )
 
+    torch.cuda.reset_peak_memory_stats()
     train_result = trainer.train()
     validation_metrics = trainer.evaluate()
+    max_gpu_memory_mib = torch.cuda.max_memory_allocated() / (1024 ** 2)
 
     model.save_pretrained(args.output_dir)
     tokenizer.save_pretrained(args.output_dir)
@@ -178,6 +180,7 @@ def main():
             p.numel() for p in model.parameters() if p.requires_grad
         ),
         "total_parameters": sum(p.numel() for p in model.parameters()),
+        "max_gpu_memory_mib": round(max_gpu_memory_mib, 2),
         "train": train_result.metrics,
         "validation": validation_metrics,
     }

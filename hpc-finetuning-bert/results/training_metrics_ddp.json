@@ -4,21 +4,22 @@
   "output_dir": "models/bertimbau-lora-ddp",
   "trainable_parameters": 297988,
   "total_parameters": 109224200,
+  "max_gpu_memory_mib": 835.88,
   "train": {
-    "train_runtime": 3.5688,
-    "train_samples_per_second": 235.373,
-    "train_steps_per_second": 15.411,
-    "total_flos": 8667649261568.0,
-    "train_loss": 1.3535154169256036,
-    "epoch": 5.0
+    "train_runtime": 25.1561,
+    "train_samples_per_second": 333.915,
+    "train_steps_per_second": 20.87,
+    "total_flos": 86849761247232.0,
+    "train_loss": 0.2602607576974801,
+    "epoch": 15.0
   },
   "validation": {
-    "eval_loss": 1.3061046600341797,
-    "eval_accuracy": 0.7777777777777778,
-    "eval_f1": 0.7389354066985646,
-    "eval_runtime": 0.0571,
-    "eval_samples_per_second": 630.583,
-    "eval_steps_per_second": 52.549,
-    "epoch": 5.0
+    "eval_loss": 0.01404044684022665,
+    "eval_accuracy": 1.0,
+    "eval_f1": 1.0,
+    "eval_runtime": 0.149,
+    "eval_samples_per_second": 805.493,
+    "eval_steps_per_second": 53.7,
+    "epoch": 15.0
   }
 }

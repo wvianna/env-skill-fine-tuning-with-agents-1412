@@ -4,21 +4,22 @@
   "output_dir": "/home/william.vianna/spack/env-skill-fine-tuning-with-agents-1412/hpc-finetuning-bert/models/bertimbau-lora",
   "trainable_parameters": 297988,
   "total_parameters": 109224200,
+  "max_gpu_memory_mib": 526.23,
   "train": {
-    "train_runtime": 5.356,
-    "train_samples_per_second": 156.833,
-    "train_steps_per_second": 19.604,
-    "total_flos": 8279853388416.0,
-    "train_loss": 1.3154091108412969,
-    "epoch": 5.0
+    "train_runtime": 47.4233,
+    "train_samples_per_second": 177.128,
+    "train_steps_per_second": 22.141,
+    "total_flos": 86849762597376.0,
+    "train_loss": 0.16252977056118348,
+    "epoch": 15.0
   },
   "validation": {
-    "eval_loss": 1.224151849746704,
-    "eval_accuracy": 0.8333333333333334,
-    "eval_f1": 0.8155002891844997,
-    "eval_runtime": 0.0858,
-    "eval_samples_per_second": 419.581,
-    "eval_steps_per_second": 58.275,
-    "epoch": 5.0
+    "eval_loss": 0.03425028547644615,
+    "eval_accuracy": 0.9916666666666667,
+    "eval_f1": 0.9916643512086691,
+    "eval_runtime": 0.2726,
+    "eval_samples_per_second": 440.15,
+    "eval_steps_per_second": 55.019,
+    "epoch": 15.0
   }
 }
