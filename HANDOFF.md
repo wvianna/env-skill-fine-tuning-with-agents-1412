@@ -151,6 +151,10 @@ Inferência (`src/predict.py`) com os 4 exemplos do memorial: classes corretas
 - Risco: sem GPU, os dois modelos ficam em memória em CPU e o startup leva mais
   tempo (~alguns segundos); o serviço agora é operado por `start-web.sh` /
   `stop-web.sh` (o `backend/run.sh` continua disponível).
+- Bind da porta 8000: manter `--host 0.0.0.0` (todas as interfaces IPv4;
+  verificado em 127.0.0.1, 192.168.0.10, 172.31.251.4 e 172.17.0.1). Não usar
+  `::`: o `asyncio.create_server` do Python 3.11 (uvicorn com host/porta) define
+  `IPV6_V6ONLY=1` e o socket fica IPv6-only, recusando IPv4.
 
 ## Pendências / riscos residuais
 

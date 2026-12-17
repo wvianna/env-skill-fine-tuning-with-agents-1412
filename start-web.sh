@@ -11,13 +11,6 @@ LOG_FILE="$STATE_DIR/web.log"
 
 HOST="${HOST:-0.0.0.0}"
 PORT="${PORT:-8000}"
-# 0.0.0.0 cobre só IPv4; com IPv6 disponível, :: em modo dual-stack cobre IPv4 e IPv6 em todas as interfaces.
-BIND_HOST="$HOST"
-if [[ "$HOST" == "0.0.0.0" ]] \
-  && [[ "$(cat /proc/sys/net/ipv6/conf/all/disable_ipv6 2>/dev/null || echo 1)" == "0" ]] \
-  && [[ "$(cat /proc/sys/net/ipv6/bindv6only 2>/dev/null || echo 1)" == "0" ]]; then
-  BIND_HOST="::"
-fi
 MODEL_DIR="${MODEL_DIR:-$ROOT/hpc-finetuning-bert/models/bertimbau-lora}"
 if [[ "$MODEL_DIR" != /* ]]; then
   MODEL_DIR="$WEB_DIR/$MODEL_DIR"
@@ -106,7 +99,7 @@ fi
 mkdir -p "$STATE_DIR"
 cd "$BACKEND_DIR"
 MODEL_DIR="$MODEL_DIR" HOST="$HOST" PORT="$PORT" nohup "$PYTHON_BIN" -m uvicorn app.main:app \
-  --host "$BIND_HOST" --port "$PORT" > "$LOG_FILE" 2>&1 &
+  --host "$HOST" --port "$PORT" > "$LOG_FILE" 2>&1 &
 PID=$!
 echo "$PID" > "$PID_FILE"
 cd "$ROOT"
@@ -149,7 +142,7 @@ if [[ -n "$missing_models" ]]; then
   echo "AVISO: modelo(s) indisponível(is) no backend: $missing_models (veja $LOG_FILE)."
 fi
 
-if [[ "$HOST" == "0.0.0.0" || "$HOST" == "::" ]]; then
+if [[ "$HOST" == "0.0.0.0" ]]; then
   echo "Dashboard: http://$HOST:$PORT/ (escuta em todas as interfaces; use o IP do host para acesso externo)"
 else
   echo "Dashboard: http://$HOST:$PORT/"
