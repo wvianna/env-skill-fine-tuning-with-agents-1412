@@ -116,16 +116,42 @@ Cada job usa `cpus-per-task=8`, `mem=32G`, `nodes=1`, `ntasks=1` e
 `time=00:30:00`. O treinamento usa 15 épocas por padrão (`src/train.py`,
 `--epochs`).
 
+## Interface web (BERTimbau)
+
+Aplicação web (FastAPI + Vue 3) para classificar descrições de problemas técnicos nas
+quatro categorias com inferência real do BERTimbau, permitindo escolher entre o
+**modelo refinado (BERTimbau + adaptador LoRA)** e o **modelo original (BERTimbau sem
+fine-tuning)**. O modelo original é inferência real, mas seu classificador foi
+inicializado aleatoriamente; o desempenho baixo é esperado (ver tabela de resultados).
+
+- **Iniciar (prepara o ambiente se necessário: venv, dependências, `node_modules` e build
+  do frontend) e subir em `0.0.0.0:8000`:**
+  ```bash
+  ./start-web.sh
+  ```
+  Ajustes opcionais por ambiente: `HOST`, `PORT`, `MODEL_DIR`, `PYTHON`. O log e o PID
+  ficam em `.web/web.log` e `.web/web.pid`.
+- **Acessar:** `http://<host>:8000/` (ou `http://127.0.0.1:8000/` localmente).
+- **Parar:** `./stop-web.sh` (idempotente).
+- **Endpoints:** `GET /api/health`, `GET /api/model-info`,
+  `POST /api/classify` (campo `model`: `"fine-tuned"` default ou `"base"`).
+
+Detalhes da arquitetura e uso: [`docs/memorial-web-interface.md`](docs/memorial-web-interface.md)
+e [`bertimbau-classificador-web/README.md`](bertimbau-classificador-web/README.md).
+
 ## Estrutura do repositório
 
 ```text
 env-skill-fine-tuning-with-agents-1412/
 ├── README.md                     # este arquivo
+├── start-web.sh, stop-web.sh     # sobe/derruba a interface web (0.0.0.0:8000)
 ├── docs/memorial.md              # especificação do estudo de caso
+├── docs/memorial-web-interface.md # memorial da aplicação web
 ├── HANDOFF.md                    # estado e continuidade
 ├── STATUS.md                     # resumo do estado atual
 ├── AGENTS.md                     # regras e catálogo de agentes
 ├── .github/, .agents/            # skills e perfis dos agentes HPC
+├── bertimbau-classificador-web/  # aplicação web (backend FastAPI, frontend Vue 3, testes)
 └── hpc-finetuning-bert/          # projeto executável
     ├── README.md
     ├── RELATORIO_COMPARATIVO.md  # relatório consolidado comparativo

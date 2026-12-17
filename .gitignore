@@ -49,6 +49,11 @@ spack-build-*/
 .spack-env/
 *.spack.lock.bak
 
+# Aplicação web
+.web/
+.env
+bertimbau-classificador-web/frontend/dist/
+
 # Temporários
 *.tmp
 *.bak

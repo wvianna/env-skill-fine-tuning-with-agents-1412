@@ -11,6 +11,12 @@ fine-tuning do BERTimbau via LoRA, ambiente Spack e Slurm (1 e 2 GPUs NVIDIA A2)
 `CONCLUÍDO` para o fluxo do memorial: ambiente instalado, treinamento 1 GPU e
 2 GPUs executados, avaliação e inferência realizadas no cluster.
 
+`CONCLUÍDO` para a interface web (`docs/memorial-web-interface.md`): aplicação
+em `bertimbau-classificador-web/` (backend FastAPI + frontend Vue 3) validada
+com inferência real e em navegador; serviço em execução em `0.0.0.0:8000`.
+Inclui seleção entre modelo refinado (LoRA) e original, scripts `start-web.sh` /
+`stop-web.sh` na raiz e documentação raiz atualizada.
+
 ## Execuções realizadas (2026-12-16)
 
 | Job | Script | Estado | Elapsed | Resultado |
@@ -64,6 +70,88 @@ Inferência (`src/predict.py`) com os 4 exemplos do memorial: classes corretas
 - Compilação do artigo: `pdflatex` + `bibtex` sem erros, sem warnings e sem
   overfull; 9 referências citadas e resolvidas.
 
+## Interface web — `bertimbau-classificador-web/` (2026-12-17)
+
+- Backend FastAPI (`backend/app/`): modelo carregado uma vez no `lifespan`
+  (`AutoTokenizer` do adaptador + base `neuralmind/bert-base-portuguese-cased`
+  em cache offline + `PeftModel.from_pretrained`), `model.eval()`,
+  `torch.inference_mode()`, mapeamento canônico
+  `0=HARDWARE, 1=SOFTWARE, 2=REDE, 3=INFRAESTRUTURA` (igual a `src/train.py`),
+  `max_length=128`. Endpoints `POST /api/classify`, `GET /api/health`,
+  `GET /api/model-info`; validação 422 (vazio/longo), 503 (modelo não
+  carregado), 500 amigável. Config por `.env`/variáveis (`MODEL_DIR`, `HOST`
+  default `0.0.0.0`, `PORT` default `8000`, `CORS_ORIGINS`, limites).
+  `backend/run.sh` inicia uvicorn em `0.0.0.0:8000`; se `frontend/dist` existir,
+  serve o dashboard em `/`.
+- Frontend (`frontend/`): Vue 3 + Vite 5 + TypeScript + Tailwind 3 + ECharts +
+  lucide-vue-next. Cabeçalho com estado real da API/modelo/última inferência,
+  entrada com contadores e 4 exemplos, pipeline conceitual (7 etapas; sem tempos
+  fictícios), painel de resultado, gráfico horizontal, painel conceitual do
+  BERTimbau, histórico em memória, indicadores de sessão, tratamento de erros
+  com `AbortController` (30 s), acessibilidade/responsividade. Dev server em
+  `0.0.0.0:5173` com proxy `/api` → `127.0.0.1:8000`.
+- Dependências Python novas instaladas apenas no venv existente
+  `hpc-finetuning-bert/.venv` (`fastapi`, `uvicorn`, `pytest`, `httpx`);
+  frontend com `frontend/node_modules`. Nada em `hpc-finetuning-bert/` foi
+  alterado.
+- Documentação: `bertimbau-classificador-web/README.md`, `docs/architecture.md`,
+  `docs/model-integration.md`, `docs/user-guide.md`, `.env.example`, `.gitignore`.
+- Validações executadas:
+  - `pytest -q` → `7 passed` (inferência real; formato, soma das probabilidades,
+    argmax, exemplos, 422, 503, carga única do modelo).
+  - Backend em `0.0.0.0:8000` confirmado via `ss`; `/api/health`,
+    `/api/model-info` (sem caminhos locais), `/` e assets 200; `npm run build`
+    limpo (`vue-tsc` + `vite`).
+  - Navegador: exemplo 2 → SOFTWARE 99,85% (34,43 ms), histórico e indicadores
+    atualizados, canvas do gráfico renderizado, sem overflow horizontal.
+  - Exemplos do memorial (inferência real): 1 → HARDWARE 0,9893; 2 → SOFTWARE
+    0,9985; 3 → REDE 0,9761; 4 → REDE 0,9543 (o modelo prediz REDE para o
+    exemplo 4; mesmo resultado em `src/predict.py`, não é defeito da aplicação).
+  - Tempos de inferência variaram de ~35 ms a ~4,8 s em CPU no nó `mgt1`
+    compartilhado (contenção/host); a primeira chamada tende a ser mais lenta.
+- Achados residuais: aviso de chunk JS > 500 kB no build (sem impacto);
+  critérios de UI validados em navegador no desktop, sem teste em dispositivos
+  físicos; `logging.basicConfig` no `main.py` garante log `INFO` de carga no
+  uvicorn default.
+
+### Seleção de modelo e scripts de operação (2026-12-17)
+
+- Backend: `ProblemClassifier` carrega no startup os dois modelos (tokenizer
+  único): `fine-tuned` (base + LoRA) e `base` (BERTimbau original sem
+  adaptador, `local_files_only=True`), ambos com `CLASSES` posicional e
+  `max_length=128`. Falha em um modelo afeta apenas aquele id.
+  `POST /api/classify` aceita `model` (`"fine-tuned"` default, `"base"`;
+  inválido → 422; indisponível → 503) e retorna `model`. `/api/health` mantém
+  `status`/`model_loaded` (refinado) e adiciona `models_loaded`
+  (`{"fine-tuned": bool, "base": bool}`). `/api/model-info` lista `models`
+  (id, label, loaded) sem caminhos locais.
+- Frontend: `<select id="model-select">` no `InputPanel` com "Modelo refinado
+  (BERTimbau + LoRA)" (default) e "Modelo original (BERTimbau sem
+  fine-tuning)", aviso de que o original tem classificador inicializado
+  aleatoriamente (inferência real, desempenho baixo esperado); modelo exibido
+  no `ResultPanel` e coluna "Modelo" no histórico (Refinado/Original).
+- Scripts na raiz: `start-web.sh` (prepara venv/deps/node_modules/build quando
+  necessário, valida adaptador, inicia uvicorn via `nohup` em `0.0.0.0:8000`,
+  grava PID em `.web/web.pid` e log em `.web/web.log`, aguarda `/api/health` até
+  180 s, idempotente) e `stop-web.sh` (encerra pelo PID file com TERM/KILL,
+  fallback restrito ao backend deste projeto, idempotente).
+- Raiz: `README.md` com seção "Interface web (BERTimbau)" e árvore atualizada;
+  `.gitignore` com `.web/`, `.env` e `bertimbau-classificador-web/frontend/dist/`.
+- Validações executadas:
+  - `pytest -q` → `10 passed` (inclui `base`, `model` inválido, 503 por modelo
+    indisponível, `models_loaded`, carga única dos dois modelos).
+  - `npm run build` limpo; `./start-web.sh` com escuta `0.0.0.0:8000`
+    (PID 3365440), `models_loaded` ambos `true`; idempotência verificada;
+    `./stop-web.sh` encerrou e nova execução de `start-web.sh` subiu o serviço.
+  - API: exemplo 1 → `fine-tuned` HARDWARE 0,9893 (258,73 ms); `base` REDE
+    0,3207 (34,31 ms).
+  - Navegador: seletor presente; `base` → HARDWARE 30,81% (52,23 ms), histórico
+    "Original"; `fine-tuned` → HARDWARE 98,93% (250,10 ms), histórico
+    "Refinado", aviso do modelo original exibido.
+- Risco: sem GPU, os dois modelos ficam em memória em CPU e o startup leva mais
+  tempo (~alguns segundos); o serviço agora é operado por `start-web.sh` /
+  `stop-web.sh` (o `backend/run.sh` continua disponível).
+
 ## Pendências / riscos residuais
 
 - Dataset sintético: F1 de teste não estima generalização.
@@ -77,6 +165,8 @@ Inferência (`src/predict.py`) com os 4 exemplos do memorial: classes corretas
 
 ## Próxima ação
 
-Nenhuma etapa obrigatória pendente. Opcional: repetições com múltiplas
-sementes, ajuste de hiperparâmetros do DDP e revisão técnica final
+Nenhuma etapa obrigatória pendente. Serviço web em execução em
+`0.0.0.0:8000` via `./start-web.sh` (PID em `.web/web.pid`, log em
+`.web/web.log`); para encerrar, `./stop-web.sh`. Opcional: repetições com
+múltiplas sementes, ajuste de hiperparâmetros do DDP e revisão técnica final
 (`70-revisor-seguranca`).
